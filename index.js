@@ -46,4 +46,42 @@ program.command('add')
     }
   });
   
+
+
+
+
+// To delete a Todo
+program.command("delete")
+    .description("Command to delete Todo from the Todo List")
+    .argument("<id>",'ID of the Todo to be deleted')
+    .action((id)=>{
+        try{
+            const content = fs.readFileSync("./todos.json","utf-8");
+            let data = JSON.parse(content);
+            let idx;
+            for(idx=0; idx<data.length; idx++){
+                if(data[idx]["id"] == id){
+                    console.log(`The todo ${data[idx]["Task"]} is deleted from the List.`)
+                    data.splice(idx,1);
+                    break;
+                }
+            }
+            if(idx == data.length){
+                console.log("No Todo with the provided ID exists in the List.")
+                return;
+            }
+            data = JSON.stringify(data,null,2);
+            fs.writeFile("./todos.json",data,"utf-8",(err)=>{
+                if(err){
+                    console.log("Some Error");
+                }
+            })
+        }
+        catch{
+            console.log("There's no such file or the file is empty.")
+        }
+    })
+
+
+
 program.parse();
