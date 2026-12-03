@@ -1,0 +1,16 @@
+# Node.js dependencies (all weeks)
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Log files
+*.log
+npm-debug.log*
+
+# macOS files
+.DS_Store
+
+# VS Code settings
+.vscode/
