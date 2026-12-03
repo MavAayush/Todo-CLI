@@ -5,8 +5,8 @@ const program = new Command();
 
 
 program
-  .name('A Command Line Todo Application')
-  .description('A Todo CLI allowing users to add, delete, and mark tasks as completed.')
+  .name('A Command-Line Todo Application')
+  .description('A Todo CLI allowing users to add, delete, view and mark tasks as completed.')
   .version('0.8.0');
 
 
@@ -37,7 +37,7 @@ program.command('add')
         
         fs.writeFile("./todos.json",data,"utf-8",(err)=>{
             if(err){
-                console.log("Error while adding the Todo");
+                console.log("Error while Adding the Todo");
                 return;
             }
             console.log("Successfully Added the Todo");
@@ -89,8 +89,6 @@ program.command("delete")
 
 
 
-
-
 // To mark Todo completed
 program.command("completed")
     .description('Command to mark a Todo as completed.')
@@ -130,8 +128,14 @@ program.command("completed")
 program.command("view")
     .description('Command to view Todo List')
     .action(()=>{
-        const content = fs.readFileSync("./todos.json","utf-8");
-        console.log("Here is the Todo List -> \n\n" + content);
+        try{
+            const content = fs.readFileSync("./todos.json","utf-8");
+            console.log("Here is the Todo List -> \n\n" + content);
+        }
+        catch{
+            console.log("There's no such file or the file is empty.")
+        }
+        
     })    
 
 
