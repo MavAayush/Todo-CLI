@@ -124,4 +124,15 @@ program.command("completed")
     })
 
 
+
+
+// To view all Todos
+program.command("view")
+    .description('Command to view Todo List')
+    .action(()=>{
+        const content = fs.readFileSync("./todos.json","utf-8");
+        console.log("Here is the Todo List -> \n\n" + content);
+    })    
+
+
 program.parse();
