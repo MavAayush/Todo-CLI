@@ -14,7 +14,7 @@ A simple command-line Todo application built with Node.js and the Commander.js l
 ## Tech Stack
 
 - Node.js
-- [Commander.js](https://github.com/tj/commander.js) for CLI parsing
+- [Commander.js]([https://github.com/tj/commander.js](https://www.npmjs.com/package/commander)) for CLI parsing
 - Node `fs` module for file-based storage
 
 ## Prerequisites
