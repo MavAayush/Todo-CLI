@@ -23,15 +23,14 @@ program.command('add')
     catch{
         console.log("The file doesn't exists, Creating a new file for Todos");
         content = "[]"
-        fs.writeFile("todos.json",content,"utf-8",(err)=>{
-            if(err){
-                console.log("Error while creating a new file");
-            }
-        })
+        fs.writeFileSync("todos.json",content,"utf-8")
     }
     finally{
         let data = JSON.parse(content);
-        const lastId = (data.length == 0) ? 0 : data[(data.length)-1]["id"];
+        const ids = data.map((ele)=>{
+            return ele.id;
+        });
+        const lastId = ids.length == 0 ? 0 : parseInt(Math.max(...ids));
         const newTodo = {"id":lastId+1, "Task":`${todoName}`,"status":false};
         data.push(newTodo);
         data = JSON.stringify(data,null,2);
@@ -50,7 +49,8 @@ program.command('add')
 
 
 
-// To delete a Todo
+
+// To delete Todo
 program.command("delete")
     .description("Command to delete Todo from the Todo List")
     .argument("<id>",'ID of the Todo to be deleted')
@@ -58,11 +58,52 @@ program.command("delete")
         try{
             const content = fs.readFileSync("./todos.json","utf-8");
             let data = JSON.parse(content);
-            let idx;
-            for(idx=0; idx<data.length; idx++){
+            let flag = false;
+            for(let idx=0; idx<data.length; idx++){
                 if(data[idx]["id"] == id){
                     console.log(`The todo ${data[idx]["Task"]} is deleted from the List.`)
                     data.splice(idx,1);
+                    flag = true;
+                    break;
+                }
+            }
+            if(!flag){
+                console.log("No Todo with the provided ID exists in the List.")
+                return;
+            }
+            data = JSON.stringify(data,null,2);
+            fs.writeFile("./todos.json",data,"utf-8",(err)=>{
+                if(err){
+                    console.log("Some Error");
+                }
+            })
+        }
+        catch{
+            console.log("There's no such file or the file is empty.")
+        }
+    })
+
+
+
+
+
+
+
+
+
+// To mark Todo completed
+program.command("completed")
+    .description('Command to mark a Todo as completed.')
+    .argument('<id>','ID of the Todo to be marked as done.')
+    .action((id)=>{
+        try{
+            const content = fs.readFileSync("./todos.json","utf-8");
+            let data = JSON.parse(content);
+            let idx;
+            for(idx=0; idx<data.length; idx++){
+                if(data[idx]["id"] == id){
+                    console.log(`The todo ${data[idx]["Task"]} is marked as completed.`)
+                    data[idx]["status"] = true;
                     break;
                 }
             }
@@ -81,7 +122,6 @@ program.command("delete")
             console.log("There's no such file or the file is empty.")
         }
     })
-
 
 
 program.parse();
