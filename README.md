@@ -90,6 +90,8 @@ $ node index.js delete 2
 The todo Solve 2 LeetCode problems is deleted from the List.
 ```
 
+![Todo CLI demo](./assets/demo.png)
+
 ## Data Storage
 
 Todos are saved in a `todos.json` file in the directory where you run the command. Each todo looks like this:
